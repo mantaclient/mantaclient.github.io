@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Schibsted+Grotesk:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="/style.css?v=16">
+<title>Suggest a feature - Manta Client</title>
+<meta name="description" content="Suggest features for Manta Client and see what players have asked for, what is planned and what has been added.">
+<meta property="og:title" content="Suggest a feature for Manta">
+<meta property="og:description" content="See what players have asked for, what is planned and what has been added to Manta.">
+<meta property="og:url" content="https://mantaclient.github.io/suggestions.html">
+<meta property="og:image" content="https://mantaclient.github.io/logo.png">
+</head>
+<body data-page="suggestions">
+<header class="top">
+  <a class="brand" href="/"><img src="/wordmark.svg" alt="Manta Client" width="190" height="26"></a>
+  <nav>
+    <a href="/guides/">Guides</a>
+    <a href="/leaderboards.html">Leaderboards</a>
+    <a href="/suggestions.html">Suggest</a>
+    <a class="ico" href="https://youtube.com/@MantaClient" target="_blank" rel="noopener" aria-label="Manta on YouTube"><i class="si yt"></i></a>
+    <a class="ico" href="https://discord.gg/sE9DHmpQ2" target="_blank" rel="noopener" aria-label="Manta Discord"><i class="si dc"></i></a>
+  </nav>
+</header>
+<main class="wrap">
+<div class="page-head">
+  <h1>Suggest a feature</h1>
+  <p class="lead">Tell us what would make Manta better. Search first: if someone already asked, it's on the board below with its status.</p>
+</div>
+<p class="sample" data-sample hidden>Sample data. Real players show up here once Manta accounts go online.</p>
+<div class="sg-grid">
+  <section aria-label="Suggestions">
+    <div class="sg-bar">
+      <input id="q" type="search" placeholder="Search suggestions" aria-label="Search suggestions">
+      <select id="status" aria-label="Status"></select>
+      <select id="sort" aria-label="Sort"><option value="top">Most votes</option><option value="new">Newest</option></select>
+    </div>
+    <ul class="sg-list" id="list"></ul>
+  </section>
+  <form class="sg-form fin" id="suggest">
+    <h2>Your idea</h2>
+    <label>Title <input id="title" name="title" required maxlength="80" placeholder="Short and clear"></label>
+    <div class="similar" id="similar" hidden></div>
+    <label>Category <select id="category" name="category"></select></label>
+    <label>What should it do? <textarea name="body" required maxlength="1000" rows="5" placeholder="What would you use it for?"></textarea></label>
+    <button class="btn primary" type="submit">Copy for Discord</button>
+    <p class="fine" id="sent" hidden></p>
+    <p class="fine">Posting straight from here and from the launcher comes with Manta accounts. Don't include your email, address or anything personal.</p>
+  </form>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-row">
+    <img src="/wordmark.svg" alt="Manta Client" width="150" height="20">
+    <nav><a href="/guides/">Guides</a><a href="/leaderboards.html">Leaderboards</a><a href="/suggestions.html">Suggestions</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://discord.gg/sE9DHmpQ2" target="_blank" rel="noopener">Discord</a><a href="https://youtube.com/@MantaClient" target="_blank" rel="noopener">YouTube</a></nav>
+  </div>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+<script src="/community.js?v=2" defer></script>
+</body>
+</html>
