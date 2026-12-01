@@ -96,7 +96,7 @@ for (const g of guides) {
     type: "article",
     body: `<main class="wrap guide">
 <article>
-<a class="back" href="/guides/">All guides</a>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> / ${esc(g.title)}</nav>
 <h1>${esc(g.title)}</h1>
 <p class="lead">${esc(g.description)}</p>
 <p class="byline"><time datetime="${g.date}">${date(g.date)}</time> · Minecraft 1.21</p>
