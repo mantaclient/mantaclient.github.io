@@ -354,3 +354,7 @@ button.btn.ghost{border:1px solid var(--line-2)}
   .pick{width:100%}
   .pick select{flex:1}
 }
+.soon .lead{margin:0 auto 28px}
+.soon .cta{justify-content:center}
+.empty-list{display:grid;gap:6px;padding:40px 20px;text-align:center;border:1px dashed var(--line-2);border-radius:var(--radius);color:var(--muted)}
+.empty-list b{color:var(--text);font:800 18px/1.2 var(--display);text-transform:uppercase}

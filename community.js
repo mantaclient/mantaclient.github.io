@@ -70,17 +70,6 @@ function sampleProfile(name) {
   return { ...p, ranks };
 }
 
-const SAMPLE_SUGGESTIONS = [
-  { id: 1, title: "Keystrokes and CPS on the HUD", body: "Show WASD, mouse buttons and clicks per second as a movable HUD element.", category: "Client mods", status: "added", votes: 142, date: "2026-10-02" },
-  { id: 2, title: "Ranked practice queue", body: "Queue into 1v1s against other Manta players at a similar skill level.", category: "PvP practice", status: "planned", votes: 118, date: "2026-10-11" },
-  { id: 3, title: "Replay a fight from a clip", body: "Open a saved clip as a 3D replay so I can watch it from any angle.", category: "Client mods", status: "open", votes: 87, date: "2026-10-19" },
-  { id: 4, title: "Cape preview on the website", body: "Let me see every cape on a 3D player before unlocking it.", category: "Cosmetics", status: "in-progress", votes: 64, date: "2026-11-01" },
-  { id: 5, title: "Import settings from another client", body: "Bring over keybinds, HUD layout and FOV from the client I used before.", category: "Launcher", status: "planned", votes: 59, date: "2026-11-04" },
-  { id: 6, title: "Block hitting drill", body: "A drill for shield timing against a bot that swaps between sword and axe.", category: "PvP practice", status: "open", votes: 41, date: "2026-11-12" },
-  { id: 7, title: "Dark and light launcher themes", body: "A light theme for daytime and a pure black one for OLED screens.", category: "Launcher", status: "open", votes: 33, date: "2026-11-20" },
-  { id: 8, title: "Paid cape bundles", body: "Sell exclusive capes in packs.", category: "Cosmetics", status: "not-planned", votes: 12, date: "2026-11-22" },
-  { id: 9, title: "Country flag on leaderboards", body: "Pick a country in settings and show it next to my name on the boards.", category: "Website", status: "added", votes: 27, date: "2026-11-25" }
-];
 
 const STATUS = { open: "Open", planned: "Planned", "in-progress": "In progress", added: "Added", "not-planned": "Not planned" };
 const CATEGORIES = ["Launcher", "Client mods", "PvP practice", "Cosmetics", "Friends & parties", "Website", "Other"];
@@ -181,44 +170,12 @@ function loadSkin(p) {
   document.head.append(s);
 }
 
-async function initBoards() {
-  const tabs = $("#drills"), table = $("#board"), sel = $("#country"), info = $("#drill-info");
-  tabs.innerHTML = DRILLS.map(d => `<button type="button" role="tab" data-id="${d.id}">${esc(d.name)}</button>`).join("");
-  const codes = [...new Set(SAMPLE_COUNTRIES)].sort((a, b) => countryName(a).localeCompare(countryName(b)));
-  sel.innerHTML = `<option value="">Global</option>` + codes.map(c => `<option value="${c}">${esc(countryName(c))}</option>`).join("");
-  let drill = DRILLS.some(d => d.id === location.hash.slice(1)) ? location.hash.slice(1) : DRILLS[0].id;
-  async function draw() {
-    const d = DRILLS.find(x => x.id === drill);
-    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === drill);
-    info.textContent = d.tip;
-    let rows;
-    try { rows = await api(`/leaderboard?drill=${drill}&country=${sel.value}`, () => sampleBoard(drill, sel.value)); }
-    catch { table.innerHTML = `<tr><td class="none" colspan="4">Leaderboards are offline right now.</td></tr>`; return; }
-    table.innerHTML = (rows || []).length ? rows.map(e => `
-      <tr class="${e.rank <= 3 ? "top" + e.rank : ""}">
-        <td class="rk">${e.rank}</td>
-        <td><a class="who" href="${profileUrl(e.name)}"><img class="av" src="${esc(headUrl(e))}" alt="" width="32" height="32" loading="lazy">${esc(e.name)}</a></td>
-        <td><span class="cc" title="${esc(countryName(e.country))}">${esc(e.country)}</span></td>
-        <td class="sc">${e.score} <small>${d.unit}</small></td>
-      </tr>`).join("") : `<tr><td class="none" colspan="4">No scores from ${esc(countryName(sel.value))} yet.</td></tr>`;
-  }
-  tabs.onclick = e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    drill = b.dataset.id;
-    history.replaceState(null, "", "#" + drill);
-    draw();
-  };
-  sel.onchange = draw;
-  draw();
-}
-
 async function initSuggestions() {
   const list = $("#list"), q = $("#q"), status = $("#status"), sort = $("#sort"), form = $("#suggest"), similar = $("#similar");
   status.innerHTML = `<option value="">Any status</option>` + Object.entries(STATUS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   $("#category").innerHTML = CATEGORIES.map(c => `<option>${esc(c)}</option>`).join("");
   let all = [];
-  try { all = await api("/suggestions", () => SAMPLE_SUGGESTIONS) || []; }
+  try { all = await api("/suggestions", () => []) || []; }
   catch { list.innerHTML = `<li class="none">Suggestions are offline right now.</li>`; return; }
   const words = s => s.toLowerCase().match(/[a-z0-9]{3,}/g) || [];
   const match = (s, text) => { const w = words(text); return w.length === 0 ? 0 : w.filter(x => (s.title + " " + s.body).toLowerCase().includes(x)).length / w.length; };
@@ -231,7 +188,7 @@ async function initSuggestions() {
     let rows = all.filter(s => !status.value || s.status === status.value);
     if (q.value.trim()) rows = rows.filter(s => match(s, q.value) > 0);
     rows.sort(sort.value === "new" ? (a, b) => b.date.localeCompare(a.date) : (a, b) => b.votes - a.votes);
-    list.innerHTML = rows.map(card).join("") || `<li class="none">Nothing matches. Maybe it's a new idea?</li>`;
+    list.innerHTML = rows.map(card).join("") || (all.length ? `<li class="none">Nothing matches. Maybe it's a new idea?</li>` : `<li class="empty-list"><b>No suggestions yet</b><span>Be the first: write your idea on the right.</span></li>`);
   }
   q.oninput = status.onchange = sort.onchange = draw;
   $("#title").oninput = e => {
@@ -252,4 +209,4 @@ async function initSuggestions() {
 }
 
 sampleNote();
-({ profile: initProfile, boards: initBoards, suggestions: initSuggestions })[document.body.dataset.page]?.();
+({ profile: initProfile, suggestions: initSuggestions })[document.body.dataset.page]?.();
